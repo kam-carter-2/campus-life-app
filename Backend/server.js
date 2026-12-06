@@ -1,41 +1,36 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-require('dotenv').config();
+require("dotenv").config();
 
-const app = express();
+const mongoose = require("mongoose");
+const app = require("./app");
 
-app.use(express.json());
-app.use(cors());
+const PORT = Number(process.env.PORT) || 5001;
+const MONGO_URI = process.env.MONGO_URI;
 
-// MongoDB connection
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-})
-  .then(() => console.log("MongoDB connected"))
-  .catch(err => console.error(err));
+async function start() {
+  if (!MONGO_URI) {
+    throw new Error("MONGO_URI is required. Set it in the environment before starting the API.");
+  }
 
-// Schema
-const Event = mongoose.model("Event", new mongoose.Schema({
-  title: String,
-  date: String,
-  location: String
-}));
+  await mongoose.connect(MONGO_URI);
+  console.log("MongoDB connected");
 
-// Routes
-app.get('/events', async (req, res) => {
-  const events = await Event.find();
-  res.json(events);
+  const server = app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Campus Life API listening on port ${PORT}`);
+  });
+
+  const shutdown = async (signal) => {
+    console.log(`${signal} received; shutting down`);
+    server.close(async () => {
+      await mongoose.disconnect();
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGTERM", () => shutdown("SIGTERM"));
+  process.on("SIGINT", () => shutdown("SIGINT"));
+}
+
+start().catch((error) => {
+  console.error("Failed to start Campus Life API:", error.message);
+  process.exit(1);
 });
-
-app.post('/events', async (req, res) => {
-  const event = new Event(req.body);
-  await event.save();
-  res.json(event);
-});
-
-// Listen on PORT variable or default to 5000
-const PORT = process.env.PORT || 5001;
-
-app.listen(5001, () => console.log(`Server running on port ${5001}`));

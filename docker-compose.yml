@@ -1,45 +1,41 @@
-version: "3.8"
-
 services:
- 
   backend:
-    build: ./backend
+    build:
+      context: ./Backend
     container_name: campus-life-backend
     ports:
-      - "5000:5000"   
+      - "5001:5001"
     environment:
       NODE_ENV: production
-      
-      DATABASE_URL: postgres://campus_user:campus_pass@db:5432/campus_life
-    volumes:
-      - backend-data:/app/data
+      PORT: 5001
+      MONGO_URI: mongodb://mongo:27017/campus_life
     depends_on:
-      - db
+      mongo:
+        condition: service_healthy
 
-  
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:5001
     container_name: campus-life-frontend
     ports:
       - "3000:80"
-    environment:
-      VITE_API_URL: http://backend:5000
     depends_on:
       - backend
 
-  db:
-    image: postgres:15
-    container_name: campus-life-db
+  mongo:
+    image: mongo:7
+    container_name: campus-life-mongo
     ports:
-      - "5432:5432"
-    environment:
-      POSTGRES_USER: campus_user
-      POSTGRES_PASSWORD: campus_pass
-      POSTGRES_DB: campus_life
+      - "27017:27017"
     volumes:
-      - db-data:/var/lib/postgresql/data
-
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
 volumes:
-  backend-data:
-  db-data:
+  mongo-data:
