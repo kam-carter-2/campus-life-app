@@ -10,6 +10,7 @@ app.use(cors({
     : true
 }));
 app.use(express.json({ limit: "1mb" }));
+app.use("/auth", require("./auth"));
 
 const eventSchema = new mongoose.Schema(
   {
