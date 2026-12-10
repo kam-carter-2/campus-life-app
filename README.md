@@ -1,104 +1,56 @@
 # Campus Life Super App
 
-## Project Overview
+A student-focused web application designed to bring useful campus resources together in one place.
 
-Campus Life Super App is a student-focused web application designed to bring important campus resources together in one convenient platform.
+## Project overview
 
-The goal is to make campus life easier by giving students access to events, dining information, campus maps, community exchange, and account features.
+Campus Life Super App is intended to make everyday campus information easier to find through a centralized experience.
 
-## MVP Features
+## MVP scope
 
-- **Campus Events:** Find campus activities and events.
-- **Dining:** Access campus dining information and tools.
-- **Campus Maps:** Find important campus locations.
-- **Community Exchange:** Support student-to-student sharing and exchange.
-- **User Accounts:** Login and sign-up functionality.
-- **AI Student Assistant:** Provide an AI-powered assistant experience.
+- **Student accounts:** registration and sign-in
+- **Campus events:** view upcoming events and event details
+- **Dining information:** find dining locations, hours, and food information
+- **Campus map:** locate important campus buildings and services
+- **Community exchange:** share, buy, sell, or exchange items with other students
 
-## Technology Stack
+## Technology stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React, Tailwind CSS |
-| Backend | Node.js, Express |
-| Database | MongoDB Atlas |
-| AI Integration | OpenAI API |
-| Containerization | Docker, Docker Compose |
-| CI/CD | GitHub Actions |
-| Cloud Platform | Google Cloud Platform |
+- **Frontend:** React and Tailwind CSS
+- **Backend:** Node.js and Express
+- **Database:** MongoDB Atlas
+- **AI assistant:** OpenAI API
+- **Containerization:** Docker and Docker Compose
+- **Cloud platform:** Google Cloud Platform / Cloud Run
 
-## Repository Structure
+## Project links
 
-- `.github/workflows/` — CI/CD workflow configuration.
-- `Backend/` — Backend application.
-- `frontend/` — Frontend application.
-- `docker-compose.yml` — Docker configuration.
-- `README.md` — Project documentation.
+- **GitHub repository:** https://github.com/carter7/campus-life-app
+- **Jira project:** https://home.atlassian.com/o/7f707860-e3c3-4f38-83c0-1078ce1f4a68/s/12a49302-2f80-44d2-86bd-5e7113fc0195/project/BMCTE6-2/about
+- **Confluence space:** https://bmc-team-g7iavvze.atlassian.net/wiki/spaces/CAMPUSLIFE
+- **Google Cloud deployment:** https://campus-life-app-5799649287.europe-west1.run.app/
 
-## Installation and Setup
+> The deployed URL is included for the course submission. The application may not currently be available at that address.
 
-### Requirements
-
-- Node.js and npm
-- Git
-- Docker Desktop
-- MongoDB Atlas connection
-- Required API credentials
-
-### Run Locally
+## Local setup
 
 1. Clone the repository:
-
-   `git clone https://github.com/kam-carter-2/campus-life-app.git`
-
-2. Enter the project directory:
-
-   `cd campus-life-app`
-
-3. Configure the required environment variables, including database credentials and API keys. Never commit private credentials.
-
-4. Start the application using Docker:
-
+   `git clone https://github.com/carter7/campus-life-app.git`
+2. Open the project directory.
+3. Copy the example environment file to `.env` and configure the required values, including `MONGO_URI`, `JWT_SECRET`, and `OPENAI_API_KEY`.
+4. Start the containers:
    `docker-compose up --build`
+5. Open the frontend at http://localhost:3000. The backend is available at http://localhost:5000.
 
-5. Review the terminal output for the local frontend and backend addresses.
+Do not commit real API keys, passwords, or other secrets.
 
-## GitHub Collaboration Workflow
+## Development workflow
 
-This project uses Git and GitHub for version control and collaboration.
+- Use a separate feature branch for each change.
+- Make focused commits with descriptive messages.
+- Open a pull request to review changes before merging into `main`.
+- Keep this README and project documentation up to date as the MVP changes.
 
-1. Keep `main` as the primary integration branch.
-2. Create feature branches for individual improvements.
-3. Commit changes using descriptive commit messages.
-4. Open pull requests to propose changes.
-5. Review and test changes before merging into `main`.
+## Deployment
 
-### Example Branch
-
-`feature/project-documentation`
-
-### Example Commit Message
-
-`docs: update Campus Life project README`
-
-## Project Links
-
-- **GitHub Repository:** https://github.com/kam-carter-2/campus-life-app
-- **Original Repository:** https://github.com/carter7/campus-life-app
-- **Confluence Space:** https://bmc-team-g7iavvze.atlassian.net/wiki/spaces/CAMPUSLIFE
-- **Previous Google Cloud Deployment:** https://campus-life-app-5799649287.europe-west1.run.app/
-
-## Project Documentation
-
-The project documentation is maintained through Confluence. Development tasks, progress, and project planning are intended to be managed through Jira.
-
-## Security Notes
-
-- Keep API keys and database credentials private.
-- Use environment variables for sensitive configuration.
-- Do not commit `.env` files or passwords.
-- Review changes before merging them into the main branch.
-
-## Project Purpose
-
-Campus Life Super App demonstrates the use of modern web development technologies, version control, collaborative software development, CI/CD practices, and cloud deployment.
+The project includes Docker configuration for the frontend and backend. The application can be built and deployed using Google Cloud tooling and Cloud Run. Review the deployment configuration in the repository before deploying.
