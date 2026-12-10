@@ -3,6 +3,8 @@ services:
     build:
       context: ./Backend
     container_name: campus-life-backend
+    env_file:
+      - ./Backend/.env
     ports:
       - "5001:5001"
     environment:

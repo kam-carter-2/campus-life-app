@@ -1,13 +1,1 @@
-import React from 'react';
-import EventCalendar from './components/EventCalendar';
-import Chatbot from './components/Chatbot';
-function App() {
-  return (
-    <div className="App">
-      <h1>Campus Life App</h1>
-      <EventCalendar />
-      <Chatbot />
-    </div>
-  );
-}
-export default App;
+import{Routes,Route}from'react-router-dom';import Layout from'./components/Layout.jsx';import RequireAuth from'./components/RequireAuth.jsx';import Home from'./pages/Home.jsx';import Events from'./pages/Events.jsx';import Dining from'./pages/Dining.jsx';import MapPage from'./pages/MapPage.jsx';import NotFound from'./pages/NotFound.jsx';import AuthPage from'./pages/AuthPage.jsx';export default function App(){return <Routes><Route element={<Layout/>}><Route path="/" element={<Home/>}/><Route path="/events" element={<Events/>}/><Route path="/dining" element={<Dining/>}/><Route path="/map" element={<MapPage/>}/><Route path="/login" element={<AuthPage/>}/><Route path="/signup" element={<AuthPage mode="signup"/>}/><Route path="/account" element={<RequireAuth><section className="page-heading"><h1>My account</h1><p>Your account is signed in.</p></section></RequireAuth>}/><Route path="*" element={<NotFound/>}/></Route></Routes>}

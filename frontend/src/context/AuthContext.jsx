@@ -1,0 +1,8 @@
+import {createContext,useContext,useEffect,useMemo,useState} from 'react';
+const C=createContext(null),API=import.meta.env.VITE_API_URL||'http://localhost:5001';
+export function AuthProvider({children}){const [user,setUser]=useState(()=>{try{return JSON.parse(localStorage.getItem('campus_user'))}catch{return null}}),[token,setToken]=useState(()=>localStorage.getItem('campus_token')||''),[loading,setLoading]=useState(!!localStorage.getItem('campus_token'));
+useEffect(()=>{if(!token){setLoading(false);return}let live=true;fetch(`${API}/auth/me`,{headers:{Authorization:`Bearer ${token}`}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(live){setUser(d.user);localStorage.setItem('campus_user',JSON.stringify(d.user))}}).catch(()=>{if(live){setUser(null);setToken('');localStorage.removeItem('campus_token');localStorage.removeItem('campus_user')}}).finally(()=>live&&setLoading(false));return()=>{live=false}},[]);
+async function auth(mode,data){const r=await fetch(`${API}/auth/${mode}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),d=await r.json();if(!r.ok)throw Error(d.error||'Authentication failed');setToken(d.token);setUser(d.user);localStorage.setItem('campus_token',d.token);localStorage.setItem('campus_user',JSON.stringify(d.user));return d.user}
+function logout(){setUser(null);setToken('');localStorage.removeItem('campus_token');localStorage.removeItem('campus_user')}
+const value=useMemo(()=>({user,token,loading,login:d=>auth('login',d),signup:d=>auth('signup',d),logout}),[user,token,loading]);return <C.Provider value={value}>{children}</C.Provider>}
+export function useAuth(){const x=useContext(C);if(!x)throw Error('useAuth must be inside AuthProvider');return x}
